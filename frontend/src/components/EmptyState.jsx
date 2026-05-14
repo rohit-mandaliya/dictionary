@@ -10,10 +10,9 @@ const EmptyState = () => {
       <div className="inline-block border-4 p-10 md:p-12 animate-popIn"
         style={{ backgroundColor: currentTheme.cardBg, borderColor: currentTheme.border, boxShadow: `10px 10px 0px 0px ${currentTheme.shadow}` }}>
         
-        <div className="flex justify-center gap-4 mb-6">
-          <span className="text-4xl" style={{ animation: 'floatIcon 3s ease-in-out 0s infinite' }}>📖</span>
-          <span className="text-5xl" style={{ animation: 'floatIcon 3s ease-in-out 0.5s infinite' }}>📚</span>
-          <span className="text-4xl" style={{ animation: 'floatIcon 3s ease-in-out 1s infinite' }}>✏️</span>
+        <div className="flex justify-center mb-8">
+          <img src={currentTheme.name === 'dark' ? '/logo_white.png' : '/logo_black.png'} 
+               alt="Wordicta Logo" className="h-32 md:h-32 brutal-transition hover:rotate-[-2deg]" />
         </div>
         
         <h3 className="text-2xl md:text-3xl font-extrabold mb-3"

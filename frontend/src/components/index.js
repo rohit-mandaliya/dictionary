@@ -10,3 +10,4 @@ export { default as HistoryList } from './HistoryList';
 export { default as WordCard } from './WordCard';
 export { default as ImportWords } from './ImportWords';
 export { default as ThemeToggle } from './ThemeToggle';
+export { default as ConfirmationModal } from './ConfirmationModal';

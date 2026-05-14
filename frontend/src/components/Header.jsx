@@ -48,15 +48,13 @@ const Header = () => {
             <div className="inline-block mb-2">
               <span className="px-4 py-1 text-xs font-extrabold uppercase tracking-widest border-3"
                 style={{ fontFamily: "'Paytone One', sans-serif", backgroundColor: currentTheme.accent3, borderColor: currentTheme.border, color: currentTheme.badgeText, boxShadow: `3px 3px 0px ${currentTheme.shadow}` }}>
-                📖 Your Personal Dictionary
+                📖 Wordicta: Your Smart Dictionary
               </span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-extrabold leading-none tracking-tight"
-              style={{ fontFamily: "'Paytone One', sans-serif", color: currentTheme.text, textShadow: `3px 3px 0px ${currentTheme.shadow}20` }}>
-              <span style={{ color: currentTheme.accent1 }}>DICT</span>
-              <span style={{ color: currentTheme.accent2 }}>ION</span>
-              <span style={{ color: currentTheme.accent3 }}>ARY</span>
-            </h1>
+            <div className="flex justify-center my-4">
+              <img src={currentTheme.name === 'dark' ? '/logo_white.png' : '/logo_black.png'} 
+                   alt="Wordicta Logo" className="h-24 md:h-32 brutal-transition hover:scale-105" />
+            </div>
             <div className="flex items-center justify-center gap-3 mt-3">
               <div className="w-6 h-0.5" style={{ backgroundColor: currentTheme.textSecondary }}></div>
               <p className="text-base md:text-lg font-semibold"

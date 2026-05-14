@@ -1,13 +1,19 @@
+import { useState } from 'react';
 import { useTheme } from '../hooks/useTheme';
+import ConfirmationModal from './ConfirmationModal';
 
 const WordCard = ({ word, onDelete, onClick }) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const { currentTheme } = useTheme();
 
-  const handleDelete = (e) => {
+  const handleDeleteClick = (e) => {
     e.stopPropagation();
-    if (window.confirm(`Delete "${word.word}"? This cannot be undone.`)) {
-      onDelete(word.id);
-    }
+    setIsModalOpen(true);
+  };
+
+  const handleConfirmDelete = () => {
+    onDelete(word.id);
+    setIsModalOpen(false);
   };
 
   return (
@@ -41,7 +47,7 @@ const WordCard = ({ word, onDelete, onClick }) => {
                 🔊
               </button>
             )}
-            <button onClick={handleDelete}
+            <button onClick={handleDeleteClick}
               className="w-12 h-12 flex items-center justify-center text-xl border-3 transition-colors"
               style={{ backgroundColor: currentTheme.surface, borderColor: currentTheme.border, boxShadow: `3px 3px 0px 0px ${currentTheme.shadow}`, color: currentTheme.text }}>
               🗑️
@@ -49,6 +55,14 @@ const WordCard = ({ word, onDelete, onClick }) => {
           </div>
         </div>
       </div>
+
+      <ConfirmationModal 
+        isOpen={isModalOpen}
+        title="Confirm Deletion"
+        message={`Are you sure you want to delete "${word.word}"? This action cannot be undone.`}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setIsModalOpen(false)}
+      />
     </div>
   );
 };

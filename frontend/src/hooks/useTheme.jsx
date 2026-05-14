@@ -70,13 +70,13 @@ export const themes = {
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('dictionary-theme') || 'light';
+      return localStorage.getItem('wordicta-theme') || 'light';
     }
     return 'light';
   });
 
   useEffect(() => {
-    localStorage.setItem('dictionary-theme', theme);
+    localStorage.setItem('wordicta-theme', theme);
   }, [theme]);
 
   const toggleTheme = () => {
