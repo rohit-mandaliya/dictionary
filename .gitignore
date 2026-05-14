@@ -1,0 +1,20 @@
+# IDEs and System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Backend (Python)
+backend/venv/
+backend/__pycache__/
+backend/.env
+backend/.env.test
+backend/*.log
+backend/.pytest_cache/
+
+# Frontend (Node.js)
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local

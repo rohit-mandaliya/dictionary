@@ -1,0 +1,19 @@
+# Virtual environment
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Environment variables (contains passwords!)
+.env
+
+# Database
+*.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
